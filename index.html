@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himali & Hasitha | The Wedding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --maroon: #700000;
+            --cream: #FFFDF5;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Floating Animation Background */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, rgba(255,253,245,0.7) 0%, rgba(212,175,55,0.1) 100%);
+            border-bottom: 5px solid var(--gold);
+        }
+
+        /* NEW Love Element Styles */
+        .love-element {
+            font-size: 5rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+            animation: heartBeat 2s infinite;
+            filter: drop-shadow(0 0 5px rgba(212,175,55,0.5));
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            color: var(--maroon);
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sub-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Countdown Style */
+        #timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .time-card {
+            background: var(--white);
+            border: 1px solid var(--gold);
+            padding: 15px;
+            min-width: 80px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeInUp 1s;
+        }
+
+        .time-card span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--maroon);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .time-card label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 900px;
+            margin: auto;
+            opacity: 0; /* For scroll animation */
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-box {
+            background: var(--white);
+            padding: 50px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(212,175,55,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .content-box::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--maroon), #a00000);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(128, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(128, 0, 0, 0.4);
+        }
+
+        /* Form Inputs */
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline-color: var(--gold);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .time-card { min-width: 60px; padding: 10px; }
+            .time-card span { font-size: 1.2rem; }
+            .love-element { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas class="bg-animation" id="canvas"></canvas>
+
+    <header>
+        <div class="animate__animated animate__fadeInDown">
+            <div class="love-element">𑁍</div>
+            
+            <div class="sub-heading">Save the Date</div>
+            <h1>Himali & Hasitha</h1>
+            <p style="font-style: italic; letter-spacing: 2px;">Are getting married</p>
+            
+            <div id="timer-container">
+                <div class="time-card">
+                    <span id="days">00</span><label>Days</label>
+                </div>
+                <div class="time-card">
+                    <span id="hours">00</span><label>Hours</label>
+                </div>
+                <div class="time-card">
+                    <span id="mins">00</span><label>Mins</label>
+                </div>
+                <div class="time-card" style="border-color: var(--maroon);">
+                    <span id="secs">00</span><label>Secs</label>
+                </div>
+            </div>
+
+            <p style="font-weight: bold; color: var(--maroon);">September 29, 2030</p>
+            <a href="#rsvp" class="btn">Will You Attend?</a>
+        </div>
+    </header>
+
+    <section id="ceremony">
+        <div class="content-box">
+            <h2 style="font-family: 'Playfair Display'; color: var(--maroon);">The Poruwa Siritha</h2>
+            <p>Our journey begins with the ancient customs of Sri Lanka. Join us as we exchange betel leaves and unite our lives under the blessings of our parents at the historic Hotel Avenra Gardens.</p>
+            <hr style="width: 50px; border: 1px solid var(--gold); margin: 20px auto;">
+            <p><strong>Venue:</strong> Grand Ballroom, Avenra Gardens, Negombo</p>
+            <p><strong>Time:</strong> 10:30 AM onwards</p>
+        </div>
+    </section>
+
+    <section id="rsvp">
+        <div class="content-box">
+            <h2 style="font-family: 'Playfair Display'; color: var(--maroon);">Kindly RSVP</h2>
+            <p>We look forward to celebrating with you.</p>
+            <form id="rsvpForm">
+                <input type="text" placeholder="Your Full Name" required>
+                <select required>
+                    <option value="">Number of Guests</option>
+                    <option>Just Me</option>
+                    <option>Bringing a Guest (2)</option>
+                    <option>Family (3+)</option>
+                </select>
+                <button type="submit" class="btn">Confirm Presence</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; color: var(--gold);">
+        <p style="font-family: 'Great Vibes'; font-size: 2rem; color: var(--maroon);">With Love, Himali & Hasitha</p>
+        <p>© 2030 | #HimaliHasithaWedding</p>
+    </footer>
+
+    <script>
+        // --- COUNTDOWN TIMER ---
+        const weddingDate = new Date("Sep 29, 2030 10:30:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? '0'+d : d;
+            document.getElementById("hours").innerText = h < 10 ? '0'+h : h;
+            document.getElementById("mins").innerText = m < 10 ? '0'+m : m;
+            document.getElementById("secs").innerText = s < 10 ? '0'+s : s;
+
+            if (distance < 0) {
+                document.getElementById("timer-container").innerHTML = "<h2>The Celebration has Begun!</h2>";
+            }
+        }
+        setInterval(updateTimer, 1000);
+
+        // --- SCROLL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- FLOATING BACKGROUND PARTICLES ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = 'rgba(212, 175, 55, 0.2)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y > canvas.height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = []; // Clear array
+            for (let i = 0; i < 50; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+
+        // RSVP Form
+        document.getElementById('rsvpForm').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Blessings Received! Thank you for your RSVP.");
+        };
+    </script>
+</body>
+</html>
